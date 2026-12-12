@@ -2,7 +2,8 @@
 App Flutter para buscar recetas en TheMealDB y guardar favoritas.
 
 ## Autor
-Jaime Eduardo Valencia Bosquez GitHub: [jaime-valencia20]
+- Jaime Eduardo Valencia Bosquez 
+- GitHub: [jaime-valencia20]
 Programación para Dispositivos Móviles. Docente: Gregorio Cruz.
 Colaboradores: [nombre 1], [nombre 2]
 
