@@ -64,6 +64,7 @@ class _CategoryMealsScreenState extends State<CategoryMealsScreen> {
             itemBuilder: (_, i) => Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
+                
                 //mejora creada por Steve Herrera
                 leading: Image.network(
                   meals[i].image,
@@ -75,6 +76,16 @@ class _CategoryMealsScreenState extends State<CategoryMealsScreen> {
                     height: 56,
                     child: Icon(Icons.restaurant),
                   ),
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return const SizedBox(
+                      width: 56,
+                      height: 56,
+                      child: Center(
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    );
+                  },
                 ),
                 title: Text(meals[i].name),
                 trailing: const Icon(Icons.chevron_right),
