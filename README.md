@@ -103,9 +103,9 @@ context.read<FavoritesProvider>().toggle(meal);
 ## 8. Colaboración
 | Mejora | Autor | Repositorio / PR | Estado |
 |---|---|---|---|
-| Por el momento nadie|
+|andresleto2014|
 
-Mejoras que aporté a otros repositorios: [enlace al PR 1] y [enlace al PR 2].
+Mejoras que aporté a otros repositorios: [https://github.com/andresleto2014/actividad_integradora_I/pull/2] y [https://github.com/andresleto2014/actividad_integradora_I/pull/4].
 
 ## 9. Uso de IA
 Usé Claude (Anthropic) y GitHub Copilot como apoyo en la correción de bugs y borradores de este README; Copilot ayudó a explicar  avisos de análisis. y Claude me ayudo a dar ideas de como mejorar mi codigo.
