@@ -64,11 +64,17 @@ class _CategoryMealsScreenState extends State<CategoryMealsScreen> {
             itemBuilder: (_, i) => Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
+                //mejora creada por Steve Herrera
                 leading: Image.network(
                   meals[i].image,
                   width: 56,
                   height: 56,
                   fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox(
+                    width: 56,
+                    height: 56,
+                    child: Icon(Icons.restaurant),
+                  ),
                 ),
                 title: Text(meals[i].name),
                 trailing: const Icon(Icons.chevron_right),
