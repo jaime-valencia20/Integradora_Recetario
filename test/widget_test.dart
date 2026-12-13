@@ -10,12 +10,16 @@ import 'package:provider/provider.dart';
 
 import 'package:recetario/main.dart';
 import 'package:recetario/services/favorites_provider.dart';
+import 'package:recetario/services/theme_provider.dart';
 
 void main() {
-  testWidgets('Recetario shows the home screen', (WidgetTester tester) async {
+  testWidgets('Recetario shows the splash screen', (WidgetTester tester) async {
     await tester.pumpWidget(
-      ChangeNotifierProvider(
-        create: (_) => FavoritesProvider(),
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => FavoritesProvider()),
+          ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ],
         child: const RecetarioApp(),
       ),
     );
