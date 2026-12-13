@@ -28,7 +28,7 @@
 | Asignatura | Programación para Dispositivos Móviles (Programación IV) |
 | Docente | Gregorio Cruz |
 | Institución | Universidad Ecotec |
-| Colaboradores | [Compañero 1 (@usuario)](https://github.com/usuario1), [Compañero 2 (@usuario)](https://github.com/usuario2) |
+
 
 ## 3. Capturas
 | Splash | Inicio y búsqueda | Validación del formulario |
