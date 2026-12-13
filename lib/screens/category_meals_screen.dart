@@ -59,16 +59,44 @@ class _CategoryMealsScreenState extends State<CategoryMealsScreen> {
             );
           }
           final meals = snapshot.data ?? [];
+          if (meals.isEmpty) {
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'No hay recetas en esta categoría.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          }
           return ListView.builder(
             itemCount: meals.length,
             itemBuilder: (_, i) => Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
+                
+                //mejora creada por Steve Herrera
                 leading: Image.network(
                   meals[i].image,
                   width: 56,
                   height: 56,
                   fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox(
+                    width: 56,
+                    height: 56,
+                    child: Icon(Icons.restaurant),
+                  ),
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return const SizedBox(
+                      width: 56,
+                      height: 56,
+                      child: Center(
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    );
+                  },
                 ),
                 title: Text(meals[i].name),
                 trailing: const Icon(Icons.chevron_right),
