@@ -14,6 +14,11 @@ class CategoriesScreen extends StatefulWidget {
 class _CategoriesScreenState extends State<CategoriesScreen> {
   final _service = MealService();
   late Future<List<MealCategory>> _categories = _service.categories();
+  Future<void> _refresh() async {
+  final future = _service.categories();
+  setState(() => _categories = future);
+  await future;
+}
 
   @override
   Widget build(BuildContext context) {
@@ -32,16 +37,20 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             );
           }
           final items = snapshot.data ?? [];
-          return GridView.builder(
-            padding: const EdgeInsets.all(12),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
+          return RefreshIndicator(
+           onRefresh: _refresh,
+           child: GridView.builder(
+           physics: const AlwaysScrollableScrollPhysics(),
+           padding: const EdgeInsets.all(12),
+           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+           crossAxisCount: 2,
+           mainAxisSpacing: 12,
+           crossAxisSpacing: 12,
             ),
-            itemCount: items.length,
-            itemBuilder: (_, i) => _CategoryTile(category: items[i]),
-          );
+           itemCount: items.length,
+           itemBuilder: (_, i) => _CategoryTile(category: items[i]),
+          ),
+         );
         },
       ),
     );

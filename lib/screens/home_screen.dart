@@ -20,11 +20,11 @@ class _HomeScreenState extends State<HomeScreen> {
   String _query = '';
   late Future<List<Meal>> _meals = _service.search(_query);
 
-  void _load(String query) {
-    setState(() {
-      _query = query;
-      _meals = _service.search(query);
-    });
+  Future<void> _refresh() async {
+  final future = _service.search(_query);
+  setState(() => _meals = future);
+  await future;
+}
   }
 
   Future<void> _surprise() async {
@@ -96,10 +96,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 if (meals.isEmpty) {
                   return const Center(child: Text('Sin resultados.'));
                 }
-                return ListView.builder(
-                  itemCount: meals.length,
-                  itemBuilder: (_, i) => MealCard(meal: meals[i]),
-                );
+                return RefreshIndicator(
+                 onRefresh: _refresh,
+                 child: ListView.builder(
+                 physics: const AlwaysScrollableScrollPhysics(),
+                 itemCount: meals.length,
+                 itemBuilder: (_, i) => MealCard(meal: meals[i]),
+                ),
+               );
               },
             ),
           ),
