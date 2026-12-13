@@ -59,6 +59,17 @@ class _CategoryMealsScreenState extends State<CategoryMealsScreen> {
             );
           }
           final meals = snapshot.data ?? [];
+          if (meals.isEmpty) {
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'No hay recetas en esta categoría.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          }
           return ListView.builder(
             itemCount: meals.length,
             itemBuilder: (_, i) => Card(
