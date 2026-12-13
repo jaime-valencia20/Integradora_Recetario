@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../models/meal.dart';
 import '../services/translation_service.dart';
+import '../utils/meal_share_formatter.dart';
 import '../widgets/favorite_button.dart';
 
 class DetailScreen extends StatefulWidget {
@@ -15,6 +17,7 @@ class DetailScreen extends StatefulWidget {
 class _DetailScreenState extends State<DetailScreen> {
   final _translation = TranslationService();
   late Future<List<String>> _texts;
+  List<String>? _translatedTexts;
 
   @override
   void initState() {
@@ -27,13 +30,31 @@ class _DetailScreenState extends State<DetailScreen> {
       widget.meal.ingredients.join('\n'),
     );
     final instructions = await _translation.toSpanish(widget.meal.instructions);
-    return [ingredients, instructions];
+    final result = [ingredients, instructions];
+    _translatedTexts = result;
+    return result;
   }
 
   void _retryTranslation() {
     setState(() {
+      _translatedTexts = null;
       _texts = _translate();
     });
+  }
+
+  Future<void> _shareMeal() async {
+    final text = MealShareFormatter.format(
+      widget.meal,
+      ingredientsOverride: _translatedTexts?[0].split('\n'),
+      instructionsOverride: _translatedTexts?[1],
+    );
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Receta copiada al portapapeles para compartir.'),
+      ),
+    );
   }
 
   @override
@@ -43,7 +64,14 @@ class _DetailScreenState extends State<DetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(meal.name),
-        actions: [FavoriteButton(meal: meal)],
+        actions: [
+          IconButton(
+            tooltip: 'Compartir receta',
+            icon: const Icon(Icons.share),
+            onPressed: _shareMeal,
+          ),
+          FavoriteButton(meal: meal),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
