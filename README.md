@@ -102,7 +102,7 @@ context.read<FavoritesProvider>().toggle(meal);
 
 ## 8. Colaboración
 | Mejora | Autor | Repositorio / PR | Estado |
-|Andres|---|---|---|
+|---|---|---|---|
 |andresleto2014|
 
 Mejoras que aporté a otros repositorios: [https://github.com/andresleto2014/actividad_integradora_I/pull/2] y [https://github.com/andresleto2014/actividad_integradora_I/pull/4].
