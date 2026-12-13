@@ -33,7 +33,7 @@
 ## 3. Capturas
 | Splash | Inicio y búsqueda | Validación del formulario |
 |:--:|:--:|:--:|
-| <img src="capturas/01_splash.png" width="200"> | <img src="capturas/02_inicio.png" width="200"> | <img src="capturas/03_validacion.png" width="200"> |
+| <img src="capturas/01_inicio.png" width="200"> | <img src="capturas/busqueda.png" width="200"> | <img src="capturas/03_validacion.png" width="200"> |
 
 | Detalle (traducido) | Categorías | Recetas por categoría |
 |:--:|:--:|:--:|
@@ -43,9 +43,7 @@
 |:--:|:--:|:--:|
 | <img src="capturas/07_favoritos.png" width="200"> | <img src="capturas/08_modo_oscuro.png" width="200"> | <img src="capturas/09_carga.png" width="200"> |
 
-| Estado de error con reintento |
-|:--:|
-| <img src="capturas/10_error.png" width="200"> |
+
 
 ## 4. Funcionalidades
 - Búsqueda de recetas con formulario validado (campo obligatorio, mínimo 3 letras, solo letras).
@@ -105,8 +103,7 @@ context.read<FavoritesProvider>().toggle(meal);
 ## 8. Colaboración
 | Mejora | Autor | Repositorio / PR | Estado |
 |---|---|---|---|
-| Funcional: [descripción] | [@usuario] | [enlace al PR] | Fusionado |
-| Calidad: [descripción] | [@usuario] | [enlace al PR] | Fusionado |
+| Por el momento nadie|
 
 Mejoras que aporté a otros repositorios: [enlace al PR 1] y [enlace al PR 2].
 
