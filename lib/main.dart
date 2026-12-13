@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/favorites_provider.dart';
+import 'services/theme_provider.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => FavoritesProvider()..load(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => FavoritesProvider()..load()),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()..load()),
+      ],
       child: const RecetarioApp(),
     ),
   );
@@ -20,8 +25,10 @@ class RecetarioApp extends StatelessWidget {
     return MaterialApp(
       title: 'Recetario',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF2F6B3F)),
-      home: const HomeScreen(),
+      theme: AppTheme.build(Brightness.light),
+      darkTheme: AppTheme.build(Brightness.dark),
+      themeMode: context.watch<ThemeProvider>().mode,
+      home: const SplashScreen(),
     );
   }
 }
