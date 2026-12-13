@@ -23,10 +23,10 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   Future<List<String>> _translate() async {
-    final ingredients =
-        await _translation.toSpanish(widget.meal.ingredients.join('\n'));
-    final instructions =
-        await _translation.toSpanish(widget.meal.instructions);
+    final ingredients = await _translation.toSpanish(
+      widget.meal.ingredients.join('\n'),
+    );
+    final instructions = await _translation.toSpanish(widget.meal.instructions);
     return [ingredients, instructions];
   }
 
