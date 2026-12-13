@@ -112,7 +112,6 @@ Usé Claude (Anthropic) y GitHub Copilot como apoyo en la correción de bugs y b
 
 ## 10. Enlaces
 - APK: [Releases del repositorio](https://github.com/jaime-valencia20/Integradora_Recetario/releases)
-- Video demo (opcional): [enlace]
 
 ## Estructura del proyecto
 ```
