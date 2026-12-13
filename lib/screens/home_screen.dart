@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/meal.dart';
 import '../services/meal_service.dart';
+import '../services/theme_provider.dart';
+import '../widgets/error_view.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/search_form.dart';
-import 'favorites_screen.dart';
+import 'detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,19 +27,52 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Future<void> _surprise() async {
+    try {
+      final meal = await _service.random();
+      if (!mounted) return;
+      if (meal == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No hay recetas disponibles.')),
+        );
+        return;
+      }
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => DetailScreen(meal: meal)),
+      );
+    } on Exception catch (error, stackTrace) {
+      debugPrint('No se pudo obtener una receta: $error\n$stackTrace');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No se pudo obtener una receta.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Recetario'),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset('assets/images/logo.png', height: 28),
+            const SizedBox(width: 8),
+            const Text('Recetario'),
+          ],
+        ),
         actions: [
           IconButton(
-            tooltip: 'Favoritos',
-            icon: const Icon(Icons.favorite),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const FavoritesScreen()),
-            ),
+            tooltip: 'Receta sorpresa',
+            icon: const Icon(Icons.casino),
+            onPressed: _surprise,
+          ),
+          IconButton(
+            tooltip: 'Cambiar tema',
+            icon: Icon(theme.isDark ? Icons.light_mode : Icons.dark_mode),
+            onPressed: theme.toggle,
           ),
         ],
       ),
@@ -54,19 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (snapshot.hasError) {
-                  return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Text('No se pudo cargar. Revisa tu conexión.'),
-                        const SizedBox(height: 12),
-                        FilledButton(
-                          onPressed: () => _load(_query),
-                          child: const Text('Reintentar'),
-                        ),
-                      ],
-                    ),
-                  );
+                  return ErrorView(onRetry: () => _load(_query));
                 }
                 final meals = snapshot.data ?? [];
                 if (meals.isEmpty) {
